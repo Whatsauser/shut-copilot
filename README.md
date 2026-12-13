@@ -1,6 +1,6 @@
 # SHUT-COPILOT
 This Chrome extension is made for a sole purpose, removing that one fucking bot that I hate (Copilot).
-<p align="center">
+<p align="left">
   <img src="https://media1.tenor.com/m/U495XE9JQ7MAAAAd/bird-dashiegames.gif" alt="" />
 </p>
 
