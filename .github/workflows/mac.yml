@@ -8,7 +8,7 @@ on:
 env:
   APP_NAME: "shutcopilot"
   BUNDLE_ID: "com.whatsauser.shutcopilot"
-  EXTENSION_DIR: "."
+  MIN_MACOS: "14.0"
 
 jobs:
   build-safari:
@@ -18,9 +18,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Stage extension files
+        run: |
+          mkdir -p extension-src
+          rsync -a \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'safari-build' \
+            --exclude 'derived-data' \
+            --exclude 'extension-src' \
+            --exclude '*.md' \
+            --exclude '*.zip' \
+            ./ extension-src/
+          ls -la extension-src
+
       - name: Convert Web Extension to Xcode Project
         run: |
-          xcrun safari-web-extension-converter "$EXTENSION_DIR" \
+          xcrun safari-web-extension-converter extension-src \
             --project-location ./safari-build \
             --app-name "$APP_NAME" \
             --bundle-identifier "$BUNDLE_ID" \
@@ -40,11 +54,15 @@ jobs:
             -project "./safari-build/$APP_NAME/$APP_NAME.xcodeproj" \
             -scheme "$APP_NAME" \
             -configuration Release \
-            -destination "platform=macOS" \
+            -destination "generic/platform=macOS" \
             -derivedDataPath ./derived-data \
+            MACOSX_DEPLOYMENT_TARGET="$MIN_MACOS" \
+            ARCHS="arm64 x86_64" \
+            ONLY_ACTIVE_ARCH=NO \
             CODE_SIGN_IDENTITY="-" \
             CODE_SIGNING_REQUIRED=YES \
             CODE_SIGNING_ALLOWED=YES \
+            CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
             DEVELOPMENT_TEAM="" \
             build
 
