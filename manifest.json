@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Copilot Remover",
+  "version": "1.0",
+  "description": "Removes Copilot from GitHub pages.",
+  "icons": {
+    "128": "128.png"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["content-delete.js"]
+    }
+  ],
+  "permissions": ["storage"]
+}
