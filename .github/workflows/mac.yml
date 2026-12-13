@@ -7,7 +7,7 @@ on:
 
 env:
   APP_NAME: "shutcopilot"
-  BUNDLE_ID: "com.whatsauser.shut-copilot"
+  BUNDLE_ID: "com.whatsauser.shutcopilot"
   EXTENSION_DIR: "."
 
 jobs:
@@ -22,18 +22,23 @@ jobs:
         run: |
           xcrun safari-web-extension-converter "$EXTENSION_DIR" \
             --project-location ./safari-build \
-            --app-name "shutcopilot" \
-            --bundle-identifier "com.whatsauser.shut-copilot" \
+            --app-name "$APP_NAME" \
+            --bundle-identifier "$BUNDLE_ID" \
             --macos-only \
             --no-open \
             --no-prompt \
             --force
 
+      - name: Verify bundle identifiers
+        run: |
+          grep "PRODUCT_BUNDLE_IDENTIFIER" \
+            "./safari-build/$APP_NAME/$APP_NAME.xcodeproj/project.pbxproj" | sort -u
+
       - name: Build Safari App
         run: |
           xcodebuild \
-            -project "./safari-build/shutcopilot/shutcopilot.xcodeproj" \
-            -scheme "shutcopilot" \
+            -project "./safari-build/$APP_NAME/$APP_NAME.xcodeproj" \
+            -scheme "$APP_NAME" \
             -configuration Release \
             -destination "platform=macOS" \
             -derivedDataPath ./derived-data \
@@ -42,14 +47,14 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Package .app into a Zip
+      - name: Package app
         run: |
           cd "./derived-data/Build/Products/Release"
-          zip -r "${{ github.workspace }}/shutcopilot-macOS.zip" "shutcopilot.app"
+          zip -r "${{ github.workspace }}/$APP_NAME-macOS.zip" "$APP_NAME.app"
 
-      - name: Upload Safari Extension Artifact
+      - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: shutcopilot-macOS
-          path: shutcopilot-macOS.zip
+          name: ${{ env.APP_NAME }}-macOS
+          path: ${{ env.APP_NAME }}-macOS.zip
           if-no-files-found: error
