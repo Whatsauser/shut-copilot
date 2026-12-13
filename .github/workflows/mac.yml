@@ -71,7 +71,7 @@ jobs:
       - name: Package app
         run: |
           cd "./derived-data/Build/Products/Release"
-          ditto -c -k --keepParent "$APP_NAME.app" "${{ github.workspace }}/$APP_NAME-macOS.zip"
+          ditto -c -k --keepParent "$APP_NAME.app" "${{ github.workspace }}/$APP_NAME-macos${{ env.APP_VER }}.zip"
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
