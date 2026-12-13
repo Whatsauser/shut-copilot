@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Copilot Remover",
+  "name": "shut copilot",
   "version": "1.0",
   "description": "Removes Copilot from GitHub pages.",
   "icons": {
