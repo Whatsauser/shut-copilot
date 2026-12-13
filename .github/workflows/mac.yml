@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 env:
-  APP_NAME: "MySafariExtension"
-  BUNDLE_ID: "com.example.mysafariextension"
+  APP_NAME: "shutcopilot"
+  BUNDLE_ID: "com.whatsauser.shut-copilot"
   EXTENSION_DIR: "."
 
 jobs:
