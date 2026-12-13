@@ -43,19 +43,11 @@ jobs:
             -destination "platform=macOS" \
             -derivedDataPath ./derived-data \
             CODE_SIGN_IDENTITY="-" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=YES \
+            CODE_SIGNING_ALLOWED=YES \
+            DEVELOPMENT_TEAM="" \
             build
 
-      - name: sign app
-        run: |
-          APP="./derived-data/Build/Products/Release/$APP_NAME.app"
-          # Sign the extension(s) first, then the outer app
-          for appex in "$APP/Contents/PlugIns/"*.appex; do
-            codesign --force --deep --sign - "$appex"
-          done
-          codesign --force --deep --sign - "$APP"
-          codesign --verify --deep --strict --verbose=2 "$APP"
 
       - name: Package app
         run: |
