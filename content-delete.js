@@ -1,6 +1,8 @@
 // This script basically just removes copilot ids, classes, and react stuff from the html
 
-const shitToRemove = ['#copilot-chat-header-button', 
+const shitToRemove = ['#copilot-chat-header-button',
+                      'a[href="/copilot"]',
+                      'button[data-telemetry-action="global.copilot_menu.open_menu"]',
                       'button.prc-Button-ButtonBase-9n-Xk.appHeaderButton__sQ5HIU.CopilotMenu__oPrKz5.hide-sm.hide-md',
                       'button.prc-Button-ButtonBase-9n-Xk.panelToggle__C2THKB.prc-Button-IconButton-fyge7',
                       'button.prc-Button-ButtonBase-9n-Xk.contextBubbleMenuItem__01lJB4.prc-Button-IconButton-fyge7[data-telemetry-action*="dashboard.lists.open_copilot_chat"]',
