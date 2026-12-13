@@ -1,0 +1,55 @@
+name: Build Safari Extension
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  APP_NAME: "MySafariExtension"
+  BUNDLE_ID: "com.example.mysafariextension"
+  EXTENSION_DIR: "."
+
+jobs:
+  build-safari:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Convert Web Extension to Xcode Project
+        run: |
+          xcrun safari-web-extension-converter "$EXTENSION_DIR" \
+            --project-location ./safari-build \
+            --app-name "shutcopilot" \
+            --bundle-identifier "com.whatsauser.shut-copilot" \
+            --macos-only \
+            --no-open \
+            --no-prompt \
+            --force
+
+      - name: Build Safari App
+        run: |
+          xcodebuild \
+            -project "./safari-build/shutcopilot/shutcopilot.xcodeproj" \
+            -scheme "shutcopilot" \
+            -configuration Release \
+            -destination "platform=macOS" \
+            -derivedDataPath ./derived-data \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package .app into a Zip
+        run: |
+          cd "./derived-data/Build/Products/Release"
+          zip -r "${{ github.workspace }}/shutcopilot-macOS.zip" "shutcopilot.app"
+
+      - name: Upload Safari Extension Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: shutcopilot-macOS
+          path: shutcopilot-macOS.zip
+          if-no-files-found: error
